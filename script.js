@@ -1,305 +1,392 @@
-const I18N = {
+const CURRENCIES = {
+    AOA: { rate: 1, fmt: (v) => `${Math.round(v).toLocaleString("pt-PT")} Kz` },
+    USD: { rate: 1 / 920, fmt: (v) => `US$ ${Math.round(v).toLocaleString("en-US")}` },
+    EUR: { rate: 1 / 1000, fmt: (v) => `€ ${Math.round(v).toLocaleString("pt-PT")}` },
+    BRL: { rate: 1 / 160, fmt: (v) => `R$ ${Math.round(v).toLocaleString("pt-BR")}` },
+};
+
+const TRANSLATIONS = {
     pt: {
-        pageTitle: "Áurea Imobiliária | Imóveis de Alto Padrão em Luanda",
-        "brand.sub": "Imobiliária · Luanda",
-        "nav.props": "Imóveis",
-        "nav.advisory": "Consultoria",
-        "nav.visit": "Agendar Visita",
-        "header.cta": "Visitar",
-        "hero.pill": "Talatona · Miramar · Ilha de Luanda",
-        "hero.title": "Endereços raros para viver ou <em>investir com segurança.</em>",
-        "hero.lead": "Curadoria de moradias, apartamentos vista-mar e espaços corporativos com documentação verificada e acompanhamento privado em Luanda.",
-        "hero.ctaPrimary": "Agendar no WhatsApp",
-        "hero.ctaSecondary": "Ver portfólio",
-        "hero.m1": "Imóveis fechados",
-        "hero.m2": "Documentação limpa",
-        "hero.m3": "Visitas privadas",
-        "stage.visit": "Visitar",
-        "stage.t0": "Villa T4",
-        "stage.t1": "Penthouse",
-        "stage.t2": "Miramar T3",
-        "props.eyebrow": "Seleção exclusiva",
-        "props.title": "Imóveis prontos para <em>visita imediata.</em>",
-        "props.sub": "Filtra por venda ou arrendamento e altera a moeda no topo para comparar valores em Kz, US$, € ou R$.",
+        pageTitle: "Áurea Imobiliária — Arquitetura & Alto Padrão · Luanda",
+        "brand.sub": "Private Real Estate · Luanda",
+        "nav.portfolio": "Portfólio",
+        "nav.concierge": "Concierge",
+        "nav.visit": "Visita Privada",
+        "header.cta": "Agendar Visita ↗",
+        "header.ctaMobile": "Agendar no WhatsApp",
+        "hero.status": "Talatona · Ilha de Luanda · Miramar",
+        "hero.title": '<span class="mask-line"><span class="mask-inner">Arquitetura rara,</span></span><span class="mask-line"><span class="mask-inner"><em>residências que</em></span></span><span class="mask-line"><span class="mask-inner">definem património.</span></span>',
+        "hero.lead": "Curadoria privada de villas, penthouses vista mar e pisos corporativos em Luanda — com conversão imediata em 4 moedas e visita presencial ou em vídeo HD.",
+        "hero.ctaPrimary": "Agendar Visita Privada",
+        "hero.ctaSecondary": "Explorar Coleção",
+        "hero.scroll": "Scroll para explorar",
+        "stage.pick": "Pedir dossier",
+        "stage.t0": "Talatona",
+        "stage.t1": "Ilha",
+        "stage.t2": "Miramar",
+        "marquee.text": "<span>IMÓVEIS VERIFICADOS COM ESCRITURA</span><i>✦</i><span>VISITAS PRESENCIAIS &amp; VÍDEO HD</span><i>✦</i><span>COTAÇÃO LIVE EM KZ · € · US$ · R$</span><i>✦</i><span>CONCIERGE PARA DIÁSPORA &amp; INVESTIDORES</span><i>✦</i>",
+        "list.eyebrow": "Coleção Privada · 2026",
+        "list.title": "Seis residências raras,<br><em>selecionadas a rigor.</em>",
         "filter.all": "Todos",
         "filter.sale": "Venda",
         "filter.rent": "Arrendamento",
-        "adv.eyebrow": "Consultoria 360°",
-        "adv.title": "Segurança jurídica em <em>cada assinatura.</em>",
-        "adv.a1Title": "Curadoria Privada",
-        "adv.a1Desc": "Selecionamos imóveis fora de portais públicos com base no teu perfil familiar ou empresarial.",
-        "adv.a2Title": "Auditoria Documental",
-        "adv.a2Desc": "Verificação completa de registos, certidões e contratos antes de qualquer sinal.",
-        "adv.a3Title": "Investidores & Diáspora",
-        "adv.a3Desc": "Visitas em vídeo HD para compradores em Portugal, Brasil ou Europa com gestão completa.",
-        "visit.eyebrow": "Atendimento privado",
-        "visit.title": "Marca a tua visita <em>presencial ou por vídeo.</em>",
-        "visit.lead": "Indica o imóvel de interesse e fala diretamente com um consultor sénior da Áurea no WhatsApp.",
-        "form.name": "O teu nome",
-        "form.namePh": "Ex.: Ricardo Silva",
-        "form.prop": "Imóvel de interesse",
-        "form.type": "Tipo de visita",
-        "form.tPres": "Presencial em Luanda",
-        "form.tVid": "Vídeo chamada HD",
-        "form.when": "Quando prefere",
-        "form.w0": "Esta semana",
-        "form.w1": "Fim de semana",
-        "form.w2": "Próxima semana",
-        "form.submit": "Agendar Visita no WhatsApp",
-        "footer.by": "Demo criada por",
+        "manifesto.lines": '<span>LUZ.</span><span class="serif-line">Espaço &amp; Silêncio.</span><span>VALOR PERENE.</span>',
+        "conc.s1.t": "Auditoria Documental",
+        "conc.s1.d": "Todos os imóveis apresentados possuem registo predial e certidão validados antes da primeira visita.",
+        "conc.s2.t": "Tour em Vídeo HD",
+        "conc.s2.d": "Investidores em Portugal, Brasil ou Europa podem inspecionar cada divisão ao vivo por videochamada.",
+        "conc.s3.t": "Negociação Discreta",
+        "conc.s3.d": "Acompanhamento jurídico e contratual confidencial do primeiro contacto até à entrega das chaves.",
+        "visit.eyebrow": "Atendimento Privado · WhatsApp",
+        "visit.title": "Agende a sua visita <em>em total discrição.</em>",
+        "visit.lead": "Selecione o imóvel de interesse e o formato de visita para receber plantas, fotografias em alta resolução e agenda disponível no WhatsApp.",
+        "visit.selectedLabel": "IMÓVEL EM CONSULTA",
+        "form.kicker": "DOSSIER & VISITA",
+        "form.heading": "Pedido de visita privada",
+        "form.nameLabel": "Nome completo",
+        "form.namePlaceholder": "Ex.: Miguel Andrade",
+        "form.propLabel": "Imóvel de interesse",
+        "form.modeLabel": "Formato da visita",
+        "form.inPerson": "Presencial Privada",
+        "form.video": "Tour em Vídeo HD",
+        "form.whenLabel": "Disponibilidade",
+        "form.week": "Esta semana",
+        "form.weekend": "Fim de semana",
+        "form.nextWeek": "Próxima semana",
+        "form.submit": "Solicitar Dossier no WhatsApp",
+        "footer.credit": 'Demo interativa por <a href="https://clutchjcs26.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Clutch.jcs Solutions</a>',
         perMonth: "/mês",
-        visitBtn: "Agendar",
-        errName: "Indica o teu nome para agendar a visita.",
-        okWa: "A abrir o WhatsApp com o teu pedido de visita...",
-        waIntro: "Olá Áurea Imobiliária! Gostaria de agendar uma visita:",
-        waClient: "Interessado",
+        errName: "Indica o teu nome completo para solicitar o dossier.",
+        okWa: "A abrir o WhatsApp com o pedido pronto...",
+        waHead: "Olá Áurea Imobiliária! Gostaria de receber o dossier e agendar visita para:",
+        waClient: "Cliente",
         waProp: "Imóvel",
-        waType: "Formato",
+        waMode: "Formato",
         waWhen: "Disponibilidade",
+        waPrice: "Valor referência",
     },
     en: {
-        pageTitle: "Áurea Real Estate | Prime Residences & Advisory in Luanda",
-        "brand.sub": "Real Estate · Luanda",
-        "nav.props": "Properties",
-        "nav.advisory": "Advisory",
-        "nav.visit": "Book Viewing",
-        "header.cta": "Book Visit",
-        "hero.pill": "Talatona · Miramar · Ilha de Luanda",
-        "hero.title": "Rare addresses for living or <em>investing with certainty.</em>",
-        "hero.lead": "Curated villas, ocean-view penthouses, and executive spaces with verified titles and discreet private representation in Luanda.",
-        "hero.ctaPrimary": "Book on WhatsApp",
-        "hero.ctaSecondary": "View portfolio",
-        "hero.m1": "Closed deals",
-        "hero.m2": "Verified titles",
-        "hero.m3": "Private tours",
-        "stage.visit": "Inquire",
-        "stage.t0": "4BR Villa",
-        "stage.t1": "Penthouse",
-        "stage.t2": "Miramar 3BR",
-        "props.eyebrow": "Curated listings",
-        "props.title": "Properties ready for <em>private viewing.</em>",
-        "props.sub": "Filter by sale or lease and switch currencies above to compare values in Kz, US$, €, or R$.",
+        pageTitle: "Áurea Real Estate — Architectural Living · Luanda",
+        "brand.sub": "Private Real Estate · Luanda",
+        "nav.portfolio": "Portfolio",
+        "nav.concierge": "Concierge",
+        "nav.visit": "Private Tour",
+        "header.cta": "Private Tour ↗",
+        "header.ctaMobile": "Book on WhatsApp",
+        "hero.status": "Talatona · Ilha de Luanda · Miramar",
+        "hero.title": '<span class="mask-line"><span class="mask-inner">Rare architecture,</span></span><span class="mask-line"><span class="mask-inner"><em>residences built</em></span></span><span class="mask-line"><span class="mask-inner">for lasting legacy.</span></span>',
+        "hero.lead": "Private curation of villas, oceanview penthouses, and corporate floors in Luanda — with live 4-currency pricing and in-person or HD video tours.",
+        "hero.ctaPrimary": "Book Private Tour",
+        "hero.ctaSecondary": "Explore Collection",
+        "hero.scroll": "Scroll to explore",
+        "stage.pick": "Request dossier",
+        "stage.t0": "Talatona",
+        "stage.t1": "Ilha",
+        "stage.t2": "Miramar",
+        "marquee.text": "<span>TITLE-VERIFIED PROPERTIES</span><i>✦</i><span>IN-PERSON &amp; HD VIDEO TOURS</span><i>✦</i><span>LIVE PRICING IN KZ · € · US$ · R$</span><i>✦</i><span>DIASPORA &amp; INVESTOR CONCIERGE</span><i>✦</i>",
+        "list.eyebrow": "Private Collection · 2026",
+        "list.title": "Six rare properties,<br><em>curated with rigor.</em>",
         "filter.all": "All",
         "filter.sale": "For Sale",
-        "filter.rent": "For Rent",
-        "adv.eyebrow": "360° Advisory",
-        "adv.title": "Legal clarity at <em>every step.</em>",
-        "adv.a1Title": "Private Sourcing",
-        "adv.a1Desc": "Access off-market residences and commercial assets matched to your exact investment brief.",
-        "adv.a2Title": "Title Due Diligence",
-        "adv.a2Desc": "Full verification of deeds, municipal records, and contracts before any deposit.",
-        "adv.a3Title": "Global & Diaspora Buyers",
-        "adv.a3Desc": "Live HD video walk-throughs for clients in Europe, the US, or Brazil with full turnkey support.",
-        "visit.eyebrow": "Private concierge",
-        "visit.title": "Schedule an <em>in-person or video tour.</em>",
-        "visit.lead": "Select your preferred property and connect directly with a senior Áurea advisor on WhatsApp.",
-        "form.name": "Your name",
-        "form.namePh": "e.g., Ricardo Silva",
-        "form.prop": "Selected property",
-        "form.type": "Viewing format",
-        "form.tPres": "In-Person in Luanda",
-        "form.tVid": "Live HD Video Tour",
-        "form.when": "Preferred timing",
-        "form.w0": "This week",
-        "form.w1": "Weekend",
-        "form.w2": "Next week",
-        "form.submit": "Request Viewing on WhatsApp",
-        "footer.by": "Demo created by",
+        "filter.rent": "For Lease",
+        "manifesto.lines": '<span>LIGHT.</span><span class="serif-line">Space &amp; Stillness.</span><span>ENDURING VALUE.</span>',
+        "conc.s1.t": "Verified Documentation",
+        "conc.s1.d": "Every listing undergoes full land-registry and title verification prior to your private showing.",
+        "conc.s2.t": "Live HD Video Tours",
+        "conc.s2.d": "International buyers in Europe, Brazil, or the US can inspect every room live with a senior advisor.",
+        "conc.s3.t": "Discreet Advisory",
+        "conc.s3.d": "Confidential legal and contractual guidance from initial dossier to key handover.",
+        "visit.eyebrow": "Private Advisory · WhatsApp",
+        "visit.title": "Schedule your tour <em>in full discretion.</em>",
+        "visit.lead": "Select your property of interest and preferred viewing format to receive floor plans and available slots on WhatsApp.",
+        "visit.selectedLabel": "SELECTED PROPERTY",
+        "form.kicker": "DOSSIER & VIEWING",
+        "form.heading": "Request private viewing",
+        "form.nameLabel": "Full name",
+        "form.namePlaceholder": "e.g., James Monteiro",
+        "form.propLabel": "Property of interest",
+        "form.modeLabel": "Viewing format",
+        "form.inPerson": "Private In-Person Tour",
+        "form.video": "Live HD Video Tour",
+        "form.whenLabel": "Availability",
+        "form.week": "This week",
+        "form.weekend": "Weekend",
+        "form.nextWeek": "Next week",
+        "form.submit": "Request Dossier on WhatsApp",
+        "footer.credit": 'Interactive demo by <a href="https://clutchjcs26.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Clutch.jcs Solutions</a>',
         perMonth: "/mo",
-        visitBtn: "Inquire",
-        errName: "Please enter your name to schedule a viewing.",
-        okWa: "Opening WhatsApp with your viewing request...",
-        waIntro: "Hi Áurea Real Estate! I would like to schedule a viewing:",
+        errName: "Please enter your full name to request the dossier.",
+        okWa: "Opening WhatsApp with your private viewing request...",
+        waHead: "Hi Áurea Real Estate! I would like the dossier and to schedule a viewing for:",
         waClient: "Client",
         waProp: "Property",
-        waType: "Format",
-        waWhen: "Timing",
+        waMode: "Format",
+        waWhen: "Availability",
+        waPrice: "Reference price",
     },
 };
 
+const HERO_UNIVERSES = [
+    { id: "villa-talatona", word: "TALATONA", edge: "#090a0d", center: "#362b1c", accent: "#d4af68", glow: "rgba(212,175,104,0.34)", priceAoa: 320000000, type: "sale", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85", pt: { idx: "01 / 03 — VENDA EXCLUSIVA", badge: "Venda · Talatona", specs: "T4 · 420 m²", title: "Villa Contemporânea Talatona", desc: "Piscina privativa, jardim paisagístico e segurança 24h em condomínio fechado." }, en: { idx: "01 / 03 — EXCLUSIVE SALE", badge: "Sale · Talatona", specs: "4BR · 420 m²", title: "Contemporary Talatona Villa", desc: "Private pool, landscaped garden, and 24/7 security in a gated estate." } },
+    { id: "penthouse-ilha", word: "OCEANVIEW", edge: "#070c14", center: "#143554", accent: "#7dd3fc", glow: "rgba(125,211,252,0.3)", priceAoa: 460000000, type: "sale", img: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=85", pt: { idx: "02 / 03 — PENTHOUSE", badge: "Exclusivo · Ilha", specs: "T3 · 310 m²", title: "Penthouse Vista Mar", desc: "Terraço panorâmico sobre a baía de Luanda com acabamentos italianos." }, en: { idx: "02 / 03 — PENTHOUSE", badge: "Exclusive · Ilha", specs: "3BR · 310 m²", title: "Oceanview Penthouse", desc: "Panoramic terrace over Luanda bay with bespoke architectural finishes." } },
+    { id: "miramar-t3", word: "MIRAMAR", edge: "#07100e", center: "#153a31", accent: "#6ee7b7", glow: "rgba(110,231,183,0.3)", priceAoa: 2400000, type: "rent", img: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=85", pt: { idx: "03 / 03 — ARRENDAMENTO", badge: "Arrendamento · Miramar", specs: "T3 · Mobilado", title: "Apartamento Executivo Miramar", desc: "Pronto a habitar com vista privilegiada, ginásio e receção 24 horas." }, en: { idx: "03 / 03 — EXECUTIVE LEASE", badge: "Lease · Miramar", specs: "3BR · Furnished", title: "Miramar Executive Suite", desc: "Move-in ready residence with bay views, fitness lounge, and 24h concierge." } },
+];
+
 const PROPERTIES = [
-    { id: "villa-talatona", type: "sale", priceAoa: 320000000, loc: "Talatona, Luanda", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85", pt: { badge: "Venda", name: "Villa Contemporânea T4", specs: "4 Suítes · Piscina · 420 m²" }, en: { badge: "For Sale", name: "Contemporary 4BR Villa", specs: "4 En-suites · Pool · 420 m²" } },
-    { id: "penthouse-ilha", type: "sale", priceAoa: 460000000, loc: "Ilha de Luanda", img: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=85", pt: { badge: "Venda", name: "Penthouse Vista Mar", specs: "3 Suítes · Terraço 360° · 310 m²" }, en: { badge: "For Sale", name: "Oceanview Penthouse", specs: "3 En-suites · 360° Terrace · 310 m²" } },
-    { id: "miramar-t3", type: "rent", priceAoa: 2400000, loc: "Miramar, Luanda", img: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=85", pt: { badge: "Arrendamento", name: "Apartamento Executivo T3", specs: "Mobilado · Garagem · 210 m²" }, en: { badge: "For Rent", name: "Executive 3BR Residence", specs: "Furnished · Garage · 210 m²" } },
-    { id: "alvalade-loft", type: "rent", priceAoa: 1650000, loc: "Alvalade, Luanda", img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85", pt: { badge: "Arrendamento", name: "Residência Duplex T2", specs: "Varanda · Gerador 24h · 155 m²" }, en: { badge: "For Rent", name: "Duplex 2BR Suite", specs: "Balcony · 24h Power · 155 m²" } },
-    { id: "office-ingombota", type: "rent", priceAoa: 3800000, loc: "Ingombota, Luanda", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85", pt: { badge: "Corporativo", name: "Piso Empresarial Premium", specs: "Open Space · 6 Lugares · 290 m²" }, en: { badge: "Commercial", name: "Prime Corporate Floor", specs: "Open Plan · 6 Parking · 290 m²" } },
-    { id: "condo-talatona", type: "sale", priceAoa: 185000000, loc: "Talatona, Luanda", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85", pt: { badge: "Venda", name: "Moradia Jardim T3", specs: "Condomínio Fechado · 260 m²" }, en: { badge: "For Sale", name: "Garden 3BR Townhouse", specs: "Gated Community · 260 m²" } },
+    { id: "villa-talatona", num: "01", type: "sale", priceAoa: 320000000, loc: "Talatona, Luanda", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85", pt: { badge: "Venda", name: "Villa Contemporânea T4", specs: "4 Suítes · Piscina · 420 m²" }, en: { badge: "For Sale", name: "Contemporary 4BR Villa", specs: "4 En-suites · Pool · 420 m²" } },
+    { id: "penthouse-ilha", num: "02", type: "sale", priceAoa: 460000000, loc: "Ilha de Luanda", img: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=85", pt: { badge: "Venda", name: "Penthouse Vista Mar", specs: "3 Suítes · Terraço 360° · 310 m²" }, en: { badge: "For Sale", name: "Oceanview Penthouse", specs: "3 En-suites · 360° Terrace · 310 m²" } },
+    { id: "miramar-t3", num: "03", type: "rent", priceAoa: 2400000, loc: "Miramar, Luanda", img: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=85", pt: { badge: "Arrendamento", name: "Apartamento Executivo T3", specs: "Mobilado · Garagem · 210 m²" }, en: { badge: "For Lease", name: "Executive 3BR Residence", specs: "Furnished · Garage · 210 m²" } },
+    { id: "alvalade-loft", num: "04", type: "rent", priceAoa: 1650000, loc: "Alvalade, Luanda", img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85", pt: { badge: "Arrendamento", name: "Residência Duplex T2", specs: "Varanda · Gerador 24h · 155 m²" }, en: { badge: "For Lease", name: "Duplex 2BR Suite", specs: "Balcony · 24h Power · 155 m²" } },
+    { id: "office-ingombota", num: "05", type: "rent", priceAoa: 3800000, loc: "Ingombota, Luanda", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85", pt: { badge: "Corporativo", name: "Piso Empresarial Premium", specs: "Open Space · 6 Lugares · 290 m²" }, en: { badge: "Commercial", name: "Prime Corporate Floor", specs: "Open Plan · 6 Parking · 290 m²" } },
+    { id: "condo-talatona", num: "06", type: "sale", priceAoa: 185000000, loc: "Talatona, Luanda", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85", pt: { badge: "Venda", name: "Moradia Jardim T3", specs: "Condomínio Fechado · 260 m²" }, en: { badge: "For Sale", name: "Garden 3BR Townhouse", specs: "Gated Estate · 260 m²" } },
 ];
 
-const STAGE_ITEMS = [
-    { id: "villa-talatona", priceAoa: 320000000, type: "sale", accent: "#c9a46c", glow: "rgba(201, 164, 108, 0.24)", image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85", pt: { badge: "Venda · Talatona", specs: "T4 · 420 m²", title: "Villa Contemporânea Talatona", desc: "Piscina privativa, jardim paisagístico e segurança 24h em condomínio fechado." }, en: { badge: "Sale · Talatona", specs: "4BR · 420 m²", title: "Contemporary Talatona Villa", desc: "Private pool, landscaped garden, and 24/7 security in a gated estate." } },
-    { id: "penthouse-ilha", priceAoa: 460000000, type: "sale", accent: "#38bdf8", glow: "rgba(56, 189, 248, 0.23)", image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=85", pt: { badge: "Exclusivo · Ilha", specs: "T3 · 310 m²", title: "Penthouse Vista Mar", desc: "Terraço panorâmico sobre a baía de Luanda com acabamentos italianos." }, en: { badge: "Exclusive · Ilha", specs: "3BR · 310 m²", title: "Oceanview Penthouse", desc: "Panoramic terrace overlooking Luanda bay with bespoke architectural finishes." } },
-    { id: "miramar-t3", priceAoa: 2400000, type: "rent", accent: "#34d399", glow: "rgba(52, 211, 153, 0.23)", image: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=85", pt: { badge: "Arrendamento · Miramar", specs: "T3 · Mobilado", title: "Apartamento Executivo Miramar", desc: "Pronto a habitar com vista privilegiada, ginásio e receção 24 horas." }, en: { badge: "Lease · Miramar", specs: "3BR · Furnished", title: "Miramar Executive Suite", desc: "Move-in ready residence with bay views, fitness lounge, and 24h concierge." } },
-];
+const params = new URLSearchParams(window.location.search);
+let currentLang = params.get("lang") === "en" ? "en" : "pt";
+let currentCur = CURRENCIES[params.get("cur")?.toUpperCase()] ? params.get("cur").toUpperCase() : "AOA";
+let currentStage = 0;
+let activePropId = "villa-talatona";
+let currentFilter = "all";
+let slideSlot = "a";
+let autoTimer = null;
+let hasInitializedLang = false;
 
-const CURRENCIES = {
-    AOA: { rate: 1, format: (v) => `${Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")} Kz` },
-    USD: { rate: 920, format: (v) => `$${Math.max(1, Math.round(v / 100) * 100).toLocaleString("en-US")}` },
-    EUR: { rate: 1000, format: (v) => `€${Math.max(1, Math.round(v / 100) * 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")}` },
-    BRL: { rate: 160, format: (v) => `R$ ${Math.max(100, Math.round(v / 100) * 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")}` },
-};
-
-let currentLang = "pt";
-let currentCurrency = "AOA";
-let manualCurrency = false;
-let activeStage = 0;
-let imgSlot = "a";
-let activeFilter = "all";
-
-function formatMoney(aoa, isRent = false) {
-    const cfg = CURRENCIES[currentCurrency] || CURRENCIES.AOA;
-    const val = cfg.format(aoa / cfg.rate);
-    return isRent ? `${val}${I18N[currentLang].perMonth}` : val;
+function formatPrice(aoa, isRent = false) {
+    const c = CURRENCIES[currentCur];
+    return `${c.fmt(aoa * c.rate)}${isRent ? TRANSLATIONS[currentLang].perMonth : ""}`;
 }
 
-function setStage(idx, swap = true) {
-    activeStage = idx;
-    const item = STAGE_ITEMS[idx];
-    const copy = item[currentLang];
-    document.documentElement.style.setProperty("--stage-accent", item.accent);
-    document.documentElement.style.setProperty("--stage-glow", item.glow);
-    document.getElementById("stage-counter").textContent = `0${idx + 1} / 0${STAGE_ITEMS.length}`;
-    document.getElementById("stage-badge").textContent = copy.badge;
-    document.getElementById("stage-title").textContent = copy.title;
-    document.getElementById("stage-desc").textContent = copy.desc;
-    document.getElementById("stage-price").textContent = formatMoney(item.priceAoa, item.type === "rent");
-    document.getElementById("stage-specs").textContent = copy.specs;
+const rootEl = document.documentElement;
+const giantWordEl = document.getElementById("hero-giant-word");
+function setUniverse(idx, animate = true) {
+    currentStage = idx;
+    const u = HERO_UNIVERSES[idx];
+    const copy = u[currentLang];
+    rootEl.style.setProperty("--hero-edge", u.edge);
+    rootEl.style.setProperty("--hero-center", u.center);
+    rootEl.style.setProperty("--accent", u.accent);
+    rootEl.style.setProperty("--accent-glow", u.glow);
 
-    const cur = imgSlot === "a" ? document.getElementById("stage-img-a") : document.getElementById("stage-img-b");
-    const next = imgSlot === "a" ? document.getElementById("stage-img-b") : document.getElementById("stage-img-a");
-    if (swap && cur.src !== item.image) {
-        next.src = item.image;
-        next.alt = copy.title;
-        next.removeAttribute("aria-hidden");
+    if (animate && giantWordEl.textContent !== u.word) {
+        giantWordEl.classList.add("is-switching");
+        setTimeout(() => { giantWordEl.textContent = u.word; giantWordEl.classList.remove("is-switching"); }, 180);
+    } else { giantWordEl.textContent = u.word; }
+
+    document.getElementById("hero-index").textContent = copy.idx;
+    document.getElementById("dossier-badge").textContent = copy.badge;
+    document.getElementById("dossier-specs").textContent = copy.specs;
+    document.getElementById("dossier-title").textContent = copy.title;
+    document.getElementById("dossier-desc").textContent = copy.desc;
+    document.getElementById("dossier-price").textContent = formatPrice(u.priceAoa, u.type === "rent");
+
+    const cur = slideSlot === "a" ? document.getElementById("hero-slide-a") : document.getElementById("hero-slide-b");
+    const next = slideSlot === "a" ? document.getElementById("hero-slide-b") : document.getElementById("hero-slide-a");
+    if (animate && cur.src !== u.img) {
+        next.classList.remove("is-exiting", "is-active");
+        next.src = u.img; next.alt = copy.title; next.removeAttribute("aria-hidden");
+        void next.offsetWidth;
+        cur.classList.remove("is-active"); cur.classList.add("is-exiting"); cur.setAttribute("aria-hidden", "true");
         next.classList.add("is-active");
-        cur.classList.remove("is-active");
-        cur.setAttribute("aria-hidden", "true");
-        imgSlot = imgSlot === "a" ? "b" : "a";
-    }
-    document.querySelectorAll(".stage-tab").forEach((t, i) => { t.classList.toggle("is-active", i === idx); t.setAttribute("aria-selected", String(i === idx)); });
+        slideSlot = slideSlot === "a" ? "b" : "a";
+    } else { cur.src = u.img; cur.alt = copy.title; }
+
+    document.querySelectorAll(".orb-item").forEach((b, i) => { b.classList.toggle("is-active", i === idx); b.setAttribute("aria-selected", String(i === idx)); });
 }
+function startAuto() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    clearInterval(autoTimer);
+    autoTimer = setInterval(() => setUniverse((currentStage + 1) % HERO_UNIVERSES.length, true), 5800);
+}
+document.querySelectorAll(".orb-item").forEach((b) => b.addEventListener("click", () => { setUniverse(Number(b.dataset.stage), true); startAuto(); }));
 
+const propSelectEl = document.getElementById("v-prop");
+const selectedPropDisplay = document.getElementById("selected-prop-display");
+function populateSelect() {
+    propSelectEl.innerHTML = PROPERTIES.map((p) => `<option value="${p.id}">${p[currentLang].name} — ${p.loc}</option>`).join("");
+    propSelectEl.value = activePropId;
+}
+function syncSelectedProp(id, scrollToForm = false) {
+    activePropId = id;
+    propSelectEl.value = id;
+    const p = PROPERTIES.find((x) => x.id === id) || PROPERTIES[0];
+    selectedPropDisplay.textContent = `${p[currentLang].name} · ${formatPrice(p.priceAoa, p.type === "rent")}`;
+    renderProperties();
+    if (scrollToForm) {
+        document.getElementById("visita").scrollIntoView({ behavior: "smooth" });
+        revealTargetSection("#visita");
+    }
+}
+document.getElementById("dossier-pick").addEventListener("click", () => syncSelectedProp(HERO_UNIVERSES[currentStage].id, true));
+propSelectEl.addEventListener("change", () => syncSelectedProp(propSelectEl.value, false));
+
+const ledgerEl = document.getElementById("property-ledger");
+const previewFrame = document.getElementById("prop-preview-frame");
+const previewImg = document.getElementById("prop-preview-img");
+function updatePreview(p) {
+    if (previewImg.src !== p.img) {
+        previewFrame.classList.add("is-swapping");
+        setTimeout(() => { previewImg.src = p.img; previewImg.alt = p[currentLang].name; previewFrame.classList.remove("is-swapping"); }, 130);
+    }
+    document.getElementById("prop-preview-badge").textContent = p[currentLang].badge;
+    document.getElementById("prop-preview-loc").textContent = p.loc;
+    document.getElementById("prop-preview-name").textContent = p[currentLang].name;
+    document.getElementById("prop-preview-specs").textContent = p[currentLang].specs;
+}
 function renderProperties() {
-    const dict = I18N[currentLang];
-    const grid = document.getElementById("props-grid");
-    const select = document.getElementById("prop-select");
-    const prev = select.value || "villa-talatona";
-
-    grid.innerHTML = PROPERTIES.map((p) => {
-        const copy = p[currentLang];
-        const hidden = activeFilter !== "all" && p.type !== activeFilter;
-        const priceStr = formatMoney(p.priceAoa, p.type === "rent");
+    ledgerEl.innerHTML = PROPERTIES.map((p) => {
+        const hidden = currentFilter !== "all" && p.type !== currentFilter;
         return `
-            <article class="prop-card${hidden ? " is-hidden" : ""}">
-                <div class="prop-media">
-                    <img src="${p.img}" alt="${copy.name}" loading="lazy">
-                    <span class="prop-badge">${copy.badge}</span>
-                </div>
-                <div class="prop-body">
-                    <div class="prop-loc">${p.loc}</div>
-                    <h3>${copy.name}</h3>
-                    <div class="prop-specs">${copy.specs}</div>
-                    <div class="prop-foot">
-                        <strong>${priceStr}</strong>
-                        <button type="button" class="prop-visit-btn" data-pick-prop="${p.id}">${dict.visitBtn}</button>
-                    </div>
-                </div>
-            </article>
+            <button type="button" class="prop-row${hidden ? " is-hidden" : ""}${p.id === activePropId ? " is-active" : ""}" data-id="${p.id}" data-cursor="DOSSIER">
+                <span class="p-num">${p.num}</span>
+                <span class="p-main">
+                    <h3>${p[currentLang].name}</h3>
+                    <p>${p.loc} · ${p[currentLang].specs}</p>
+                    <img class="p-mobile-img" src="${p.img}" alt="${p[currentLang].name}" loading="lazy">
+                </span>
+                <span class="p-right">
+                    <strong class="p-price">${formatPrice(p.priceAoa, p.type === "rent")}</strong>
+                    <span class="p-badge">${p[currentLang].badge}</span>
+                </span>
+            </button>
         `;
     }).join("");
-
-    select.innerHTML = PROPERTIES.map((p) => `<option value="${p.id}">${p[currentLang].name} — ${formatMoney(p.priceAoa, p.type === "rent")}</option>`).join("");
-    select.value = prev;
-
-    grid.querySelectorAll("[data-pick-prop]").forEach((b) => {
-        b.addEventListener("click", () => { select.value = b.dataset.pickProp; document.getElementById("visita").scrollIntoView({ behavior: "smooth" }); });
+    ledgerEl.querySelectorAll(".prop-row").forEach((row) => {
+        const p = PROPERTIES.find((x) => x.id === row.dataset.id);
+        row.addEventListener("mouseenter", () => updatePreview(p));
+        row.addEventListener("click", () => { updatePreview(p); syncSelectedProp(p.id, true); });
     });
+    bindCursorTargets();
 }
+document.querySelectorAll(".filter-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+        currentFilter = tab.dataset.filter;
+        document.querySelectorAll(".filter-tab").forEach((t) => { t.classList.toggle("is-active", t === tab); t.setAttribute("aria-pressed", String(t === tab)); });
+        renderProperties();
+    });
+});
 
-function setCurrency(cur, isUserAction = false) {
-    if (!CURRENCIES[cur]) return;
-    currentCurrency = cur;
-    if (isUserAction) manualCurrency = true;
-    document.querySelectorAll("[data-currency-select]").forEach((s) => { s.value = cur; });
-    renderProperties();
-    setStage(activeStage, false);
-    try { localStorage.setItem("aurea_currency", cur); } catch {}
-}
+const curDesktop = document.getElementById("currency-select");
+const curMobile = document.getElementById("currency-select-mobile");
+function setCurrency(cur) { if (!CURRENCIES[cur]) return; currentCur = cur; curDesktop.value = cur; curMobile.value = cur; setUniverse(currentStage, false); syncSelectedProp(activePropId, false); }
+curDesktop.addEventListener("change", () => setCurrency(curDesktop.value));
+curMobile.addEventListener("change", () => setCurrency(curMobile.value));
 
-function setLanguage(lang, isUserClick = false) {
-    if (!I18N[lang]) return;
+function setLanguage(lang) {
+    if (!TRANSLATIONS[lang]) return;
+    if (hasInitializedLang) document.body.classList.add("lang-switched");
     currentLang = lang;
-    if (isUserClick) {
-        if (lang === "en" && currentCurrency === "AOA") setCurrency("USD", false);
-        else if (lang === "pt" && !manualCurrency && currentCurrency === "USD") setCurrency("AOA", false);
-    }
-    const dict = I18N[lang];
+    const dict = TRANSLATIONS[lang];
     document.documentElement.lang = lang === "pt" ? "pt-AO" : "en";
     document.title = dict.pageTitle;
     document.querySelectorAll("[data-i18n]").forEach((el) => { if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n]; });
     document.querySelectorAll("[data-i18n-html]").forEach((el) => { if (dict[el.dataset.i18nHtml]) el.innerHTML = dict[el.dataset.i18nHtml]; });
     document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { if (dict[el.dataset.i18nPlaceholder]) el.setAttribute("placeholder", dict[el.dataset.i18nPlaceholder]); });
     document.querySelectorAll(".lang-btn").forEach((b) => { b.classList.toggle("is-active", b.dataset.lang === lang); b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
-    renderProperties();
-    setStage(activeStage, false);
-    try { localStorage.setItem("aurea_lang", lang); } catch {}
+    populateSelect();
+    setUniverse(currentStage, false);
+    syncSelectedProp(activePropId, false);
+    revealInView();
+    hasInitializedLang = true;
 }
+document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => setLanguage(b.dataset.lang)));
 
-document.querySelectorAll(".stage-tab").forEach((b) => b.addEventListener("click", () => setStage(Number(b.dataset.stage))));
-document.getElementById("stage-pick-btn").addEventListener("click", () => {
-    document.getElementById("prop-select").value = STAGE_ITEMS[activeStage].id;
-    document.getElementById("visita").scrollIntoView({ behavior: "smooth" });
-});
-document.querySelectorAll(".filter-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-        activeFilter = btn.dataset.filter;
-        document.querySelectorAll(".filter-btn").forEach((b) => { b.classList.toggle("is-active", b === btn); b.setAttribute("aria-pressed", String(b === btn)); });
-        renderProperties();
-    });
-});
-document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => setLanguage(b.dataset.lang, true)));
-document.querySelectorAll("[data-currency-select]").forEach((s) => s.addEventListener("change", () => setCurrency(s.value, true)));
-
-document.getElementById("visit-form").addEventListener("submit", (e) => {
+const visitForm = document.getElementById("visit-form");
+const formStatus = document.getElementById("form-status");
+visitForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    const form = e.currentTarget;
-    const dict = I18N[currentLang];
-    const fb = document.getElementById("form-feedback");
-    const name = form.elements.name.value.trim();
-    fb.classList.remove("is-error");
-    if (!name) { fb.textContent = dict.errName; fb.classList.add("is-error"); form.elements.name.focus(); return; }
-    const prop = form.elements.property.selectedOptions[0].textContent;
-    const type = form.elements.type.selectedOptions[0].textContent;
-    const when = form.elements.when.selectedOptions[0].textContent;
-    const msg = [dict.waIntro, "", `${dict.waClient}: ${name}`, `${dict.waProp}: ${prop}`, `${dict.waType}: ${type}`, `${dict.waWhen}: ${when}`].join("\n");
-    fb.textContent = dict.okWa;
+    const dict = TRANSLATIONS[currentLang];
+    const name = visitForm.elements.name.value.trim();
+    formStatus.classList.remove("is-error");
+    if (!name) { formStatus.textContent = dict.errName; formStatus.classList.add("is-error"); return; }
+    const p = PROPERTIES.find((x) => x.id === visitForm.elements.property.value) || PROPERTIES[0];
+    const msg = `${dict.waHead}\n\n${dict.waClient}: ${name}\n${dict.waProp}: ${p[currentLang].name} (${p.loc})\n${dict.waPrice}: ${formatPrice(p.priceAoa, p.type === "rent")}\n${dict.waMode}: ${visitForm.elements.mode.value}\n${dict.waWhen}: ${visitForm.elements.when.value}`;
+    formStatus.textContent = dict.okWa;
     window.open(`https://wa.me/244959863822?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
 });
+
+const progressBar = document.getElementById("scroll-progress");
+const siteHeader = document.getElementById("top");
+const giantLayer = document.getElementById("hero-giant-layer");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const revealEls = Array.from(document.querySelectorAll(".reveal"));
+function revealInView() {
+    const threshold = window.innerHeight * 0.98;
+    revealEls.forEach((el) => { if (!el.classList.contains("is-visible") && el.getBoundingClientRect().top <= threshold) el.classList.add("is-visible"); });
+}
+function revealTargetSection(hash) {
+    if (!hash || hash === "#") return;
+    const t = document.querySelector(hash);
+    if (t) {
+        const limitY = t.getBoundingClientRect().top + window.scrollY + window.innerHeight;
+        revealEls.forEach((el) => {
+            const elY = el.getBoundingClientRect().top + window.scrollY;
+            if (elY <= limitY || t.contains(el)) el.classList.add("is-visible");
+        });
+    }
+    setTimeout(revealInView, 150);
+    setTimeout(revealInView, 500);
+}
+window.addEventListener("scroll", () => {
+    const st = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = max > 0 ? `${(st / max) * 100}%` : "0%";
+    siteHeader.classList.toggle("is-scrolled", st > 24);
+    if (!reducedMotion && st < window.innerHeight * 1.2) giantLayer.style.transform = `translateY(${st * 0.15}px)`;
+    if (!reducedMotion) {
+        document.querySelectorAll("[data-parallax]").forEach((el) => {
+            const offset = (el.getBoundingClientRect().top - window.innerHeight * 0.5) * (Number(el.dataset.parallax) || 0.05);
+            el.style.transform = `translateY(${offset.toFixed(1)}px)`;
+        });
+    }
+    revealInView();
+}, { passive: true });
+if ("IntersectionObserver" in window && !reducedMotion) {
+    const obs = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-visible"); obs.unobserve(en.target); } }), { threshold: 0.01, rootMargin: "0px 0px 40px 0px" });
+    revealEls.forEach((el) => obs.observe(el));
+} else { revealEls.forEach((el) => el.classList.add("is-visible")); }
+document.querySelectorAll('a[href^="#"]').forEach((l) => l.addEventListener("click", () => revealTargetSection(l.getAttribute("href"))));
+window.addEventListener("hashchange", () => revealTargetSection(window.location.hash));
+
+const finePointer = window.matchMedia("(pointer: fine)").matches && !reducedMotion;
+const cursorEl = document.getElementById("custom-cursor");
+const cursorLabel = document.getElementById("cursor-label");
+const visualFrame = document.getElementById("visual-frame");
+if (finePointer) {
+    let cx = 0, cy = 0, tx = 0, ty = 0;
+    document.addEventListener("mousemove", (e) => { tx = e.clientX; ty = e.clientY; cursorEl.classList.add("is-visible"); });
+    document.addEventListener("mouseleave", () => cursorEl.classList.remove("is-visible"));
+    (function loop() { cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18; cursorEl.style.left = `${cx}px`; cursorEl.style.top = `${cy}px`; requestAnimationFrame(loop); })();
+    const heroEl = document.getElementById("hero");
+    heroEl.addEventListener("mousemove", (e) => { const r = heroEl.getBoundingClientRect(); visualFrame.style.transform = `translate3d(${((e.clientX - r.left) / r.width - 0.5) * -14}px, ${((e.clientY - r.top) / r.height - 0.5) * -10}px, 0)`; });
+    heroEl.addEventListener("mouseleave", () => { visualFrame.style.transform = ""; });
+    document.querySelectorAll(".magnetic").forEach((btn) => {
+        btn.addEventListener("mousemove", (e) => { const r = btn.getBoundingClientRect(); btn.style.transform = `translate(${(e.clientX - (r.left + r.width / 2)) * 0.16}px, ${(e.clientY - (r.top + r.height / 2)) * 0.16}px)`; });
+        btn.addEventListener("mouseleave", () => { btn.style.transform = ""; });
+    });
+}
+function bindCursorTargets() {
+    if (!finePointer) return;
+    document.querySelectorAll("[data-cursor]").forEach((el) => {
+        if (el.dataset.cursorBound) return;
+        el.dataset.cursorBound = "1";
+        el.addEventListener("mouseenter", () => { cursorLabel.textContent = el.dataset.cursor; cursorEl.classList.add("is-expanded"); });
+        el.addEventListener("mouseleave", () => { cursorEl.classList.remove("is-expanded"); cursorLabel.textContent = ""; });
+    });
+}
 
 const menuToggle = document.getElementById("menu-toggle");
 const mobileDrawer = document.getElementById("mobile-drawer");
 const drawerBackdrop = document.getElementById("drawer-backdrop");
 const drawerClose = document.getElementById("drawer-close");
-function openDrawer() { mobileDrawer.classList.add("is-open"); mobileDrawer.setAttribute("aria-hidden", "false"); drawerBackdrop.hidden = false; requestAnimationFrame(() => drawerBackdrop.classList.add("is-visible")); menuToggle.setAttribute("aria-expanded", "true"); document.body.classList.add("drawer-open"); }
-function closeDrawer() { mobileDrawer.classList.remove("is-open"); mobileDrawer.setAttribute("aria-hidden", "true"); drawerBackdrop.classList.remove("is-visible"); menuToggle.setAttribute("aria-expanded", "false"); document.body.classList.remove("drawer-open"); setTimeout(() => { if (!mobileDrawer.classList.contains("is-open")) drawerBackdrop.hidden = true; }, 220); }
+function openDrawer() { mobileDrawer.classList.add("is-open"); mobileDrawer.setAttribute("aria-hidden", "false"); drawerBackdrop.hidden = false; requestAnimationFrame(() => drawerBackdrop.classList.add("is-visible")); menuToggle.setAttribute("aria-expanded", "true"); document.body.classList.add("drawer-open"); drawerClose.focus(); }
+function closeDrawer() { mobileDrawer.classList.remove("is-open"); mobileDrawer.setAttribute("aria-hidden", "true"); drawerBackdrop.classList.remove("is-visible"); menuToggle.setAttribute("aria-expanded", "false"); document.body.classList.remove("drawer-open"); setTimeout(() => { if (!mobileDrawer.classList.contains("is-open")) drawerBackdrop.hidden = true; }, 240); }
 menuToggle.addEventListener("click", openDrawer);
 drawerClose.addEventListener("click", closeDrawer);
 drawerBackdrop.addEventListener("click", closeDrawer);
 document.querySelectorAll("[data-drawer-close]").forEach((el) => el.addEventListener("click", closeDrawer));
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && mobileDrawer.classList.contains("is-open")) closeDrawer(); });
 
-try {
-    const params = new URLSearchParams(window.location.search);
-    const pLang = (params.get("lang") || "").toLowerCase();
-    const pCur = (params.get("cur") || "").toUpperCase();
-    const saved = localStorage.getItem("aurea_lang");
-    const savedCur = localStorage.getItem("aurea_currency");
-    if (pLang === "en" || pLang === "pt") currentLang = pLang;
-    else if (saved === "en" || saved === "pt") currentLang = saved;
-    if (CURRENCIES[pCur]) { currentCurrency = pCur; manualCurrency = true; }
-    else if (CURRENCIES[savedCur]) currentCurrency = savedCur;
-    else if (currentLang === "en") currentCurrency = "USD";
-} catch {}
-
-setCurrency(currentCurrency, false);
-setLanguage(currentLang, false);
+setCurrency(currentCur);
+setLanguage(currentLang);
+bindCursorTargets();
+startAuto();
