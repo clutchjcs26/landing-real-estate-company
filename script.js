@@ -1,7 +1,7 @@
 const CURRENCIES = {
-    AOA: { rate: 1, fmt: (v) => `${Math.round(v).toLocaleString("pt-PT")} Kz` },
+    AOA: { rate: 1, fmt: (v) => `${Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")} Kz` },
     USD: { rate: 1 / 920, fmt: (v) => `US$ ${Math.round(v).toLocaleString("en-US")}` },
-    EUR: { rate: 1 / 1000, fmt: (v) => `€ ${Math.round(v).toLocaleString("pt-PT")}` },
+    EUR: { rate: 1 / 1000, fmt: (v) => `€ ${Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")}` },
     BRL: { rate: 1 / 160, fmt: (v) => `R$ ${Math.round(v).toLocaleString("pt-BR")}` },
 };
 
@@ -123,7 +123,7 @@ const PROPERTIES = [
     { id: "penthouse-ilha", type: "sale", priceAoa: 460000000, loc: "Ilha de Luanda", img: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=85", pt: { badge: "Venda", name: "Penthouse Vista Mar", specs: "3 Suítes · Terraço 360° · 310 m²", desc: "Terraço panorâmico sobre a baía de Luanda, acabamentos em pedra natural e elevador privativo." }, en: { badge: "For Sale", name: "Oceanview Penthouse", specs: "3 En-suites · 360° Terrace · 310 m²", desc: "Panoramic terrace over Luanda bay, bespoke stone finishes, and private elevator access." } },
     { id: "miramar-t3", type: "rent", priceAoa: 2400000, loc: "Miramar, Luanda", img: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1600&q=85", pt: { badge: "Arrendamento", name: "Apartamento Executivo T3", specs: "Mobilado · Garagem · 210 m²", desc: "Pronto a habitar com vista privilegiada, ginásio residente, gerador industrial e receção 24 horas." }, en: { badge: "For Lease", name: "Executive 3BR Residence", specs: "Furnished · Garage · 210 m²", desc: "Move-in ready diplomatic suite with bay views, fitness lounge, 24h power, and concierge." } },
     { id: "alvalade-loft", type: "rent", priceAoa: 1650000, loc: "Alvalade, Luanda", img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85", pt: { badge: "Arrendamento", name: "Residência Duplex T2", specs: "Varanda · Gerador 24h · 155 m²", desc: "Duplex luminoso em rua calma de Alvalade com cozinha equipada e estacionamento privativo." }, en: { badge: "For Lease", name: "Duplex 2BR Suite", specs: "Balcony · 24h Power · 155 m²", desc: "Sunlit duplex on a quiet Alvalade street with fitted kitchen and private parking." } },
-    { id: "office-ingombota", type: "rent", priceAoa: 3800000, loc: "Ingombota, Luanda", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85", pt: { badge: "Corporativo", name: "Piso Empresarial Premium", specs: "Open Space · 6 Lugares · 290 m²", desc: "Piso técnico classe A no centro financeiro com fibra redundante, sala de conselho e segurança biométrica." }, en: { badge: "Commercial", name: "Prime Corporate Floor", specs: "Open Plan · 6 Parking · 290 m²", desc: "Class-A executive floor in the financial district with redundant fiber, boardroom, and biometric access." } },
+    { id: "office-ingombota", type: "rent", priceAoa: 3800000, loc: "Ingombota, Luanda", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85", pt: { badge: "Arrendamento · Corporativo", name: "Piso Empresarial Premium", specs: "Open Space · 6 Lugares · 290 m²", desc: "Piso técnico classe A no centro financeiro com fibra redundante, sala de conselho e segurança biométrica." }, en: { badge: "For Lease · Commercial", name: "Prime Corporate Floor", specs: "Open Plan · 6 Parking · 290 m²", desc: "Class-A executive floor in the financial district with redundant fiber, boardroom, and biometric access." } },
     { id: "condo-talatona", type: "sale", priceAoa: 185000000, loc: "Talatona, Luanda", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85", pt: { badge: "Venda", name: "Moradia Jardim T3", specs: "Condomínio Fechado · 260 m²", desc: "Moradia familiar de linhas limpas com quintal verdejante e acesso rápido a colégios internacionais." }, en: { badge: "For Sale", name: "Garden 3BR Townhouse", specs: "Gated Estate · 260 m²", desc: "Clean-lined family townhouse with private garden minutes from international schools." } },
 ];
 
@@ -257,7 +257,7 @@ document.querySelectorAll(".filter-tab").forEach((tab) => {
         document.querySelectorAll(".filter-tab").forEach((t) => { t.classList.toggle("is-active", t === tab); t.setAttribute("aria-pressed", String(t === tab)); });
         renderGallery();
         if (window.gsap && !reducedMotion) {
-            gsap.fromTo(".arch-card:not(.is-hidden)", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, stagger: 0.06, ease: "power2.out", overwrite: "auto" });
+            gsap.fromTo(".arch-card:not(.is-hidden)", { y: 10, opacity: 0.65 }, { y: 0, opacity: 1, duration: 0.26, stagger: 0.04, ease: "power2.out", overwrite: "auto" });
         }
     });
 });
@@ -355,6 +355,7 @@ document.querySelectorAll("[data-drawer-close]").forEach((el) => {
     });
 });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") { if (modalEl.open) closeModal(); if (mobileDrawer.classList.contains("is-open")) closeDrawer(); } });
+window.addEventListener("resize", () => { if (window.innerWidth > 1040 && mobileDrawer.classList.contains("is-open")) closeDrawer(); });
 
 setCurrency(currentCur);
 setLanguage(currentLang);
@@ -376,6 +377,17 @@ setLanguage(currentLang);
         if (a.hasAttribute("data-drawer-close")) return;
         a.addEventListener("click", (e) => {
             const hash = a.getAttribute("href");
+            if (hash === "#top" || hash === "#hero") {
+                e.preventDefault();
+                if (lenis) {
+                    lenis.scrollTo(0, { duration: 0.75, force: true });
+                    setTimeout(() => { if (window.scrollY > 60) window.scrollTo(0, 0); }, 850);
+                } else {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+                history.replaceState(null, "", "#hero");
+                return;
+            }
             const target = hash && hash !== "#" ? document.querySelector(hash) : null;
             if (target) {
                 revealTargetSection(hash);
